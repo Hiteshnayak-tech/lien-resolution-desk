@@ -1,0 +1,388 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ tokens */
+:root {
+  --canvas: 247 246 242;
+  --surface: 255 255 255;
+  --raised: 250 249 246;
+  --ink: 21 25 29;
+  --muted: 84 95 106;
+  --faint: 122 132 142;
+  --line: 223 221 214;
+  --line-strong: 196 193 184;
+  --accent: 18 59 109;
+  --accent-hover: 13 47 89;
+  --accent-soft: 231 238 246;
+  --accent-ink: 255 255 255;
+  --link: 18 59 109;
+  --ok: 28 107 74;
+  --ok-soft: 229 243 235;
+  --warn: 138 90 11;
+  --warn-soft: 249 238 217;
+  --danger: 163 51 43;
+  --danger-soft: 250 232 229;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: 14 18 23;
+  --surface: 21 26 33;
+  --raised: 27 33 41;
+  --ink: 236 234 228;
+  --muted: 163 173 184;
+  --faint: 124 136 148;
+  --line: 42 51 61;
+  --line-strong: 62 74 87;
+  --accent: 29 79 137;
+  --accent-hover: 38 97 166;
+  --accent-soft: 23 43 67;
+  --accent-ink: 255 255 255;
+  --link: 147 184 232;
+  --ok: 111 201 152;
+  --ok-soft: 21 48 33;
+  --warn: 232 179 100;
+  --warn-soft: 52 39 17;
+  --danger: 240 139 130;
+  --danger-soft: 59 26 24;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    font-feature-settings: "cv05" 1;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--link));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line-strong)) transparent;
+  }
+}
+
+@layer components {
+  .tnum {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+
+  .label-caps {
+    @apply text-[11px] font-semibold uppercase tracking-[0.075em] text-muted;
+  }
+
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+
+  .card-quiet {
+    @apply rounded-lg border border-line bg-raised;
+  }
+
+  .hairline {
+    @apply border-line;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-line/60;
+  }
+
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(var(--surface) / 0.65), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+
+  /* Header / navigation */
+  .nav-item {
+    @apply relative flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[14px] font-medium text-muted transition-colors duration-150 hover:bg-raised hover:text-ink;
+  }
+
+  .nav-item-active {
+    @apply bg-accent-soft text-link hover:bg-accent-soft hover:text-link;
+  }
+
+  .nav-item-active::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 7px;
+    bottom: 7px;
+    width: 2px;
+    border-radius: 2px;
+    background: rgb(var(--link));
+  }
+
+  /* Dense data tables */
+  .data-table {
+    @apply w-full border-collapse text-left text-[13.5px];
+  }
+
+  .data-table th {
+    @apply whitespace-nowrap border-b border-line px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted;
+  }
+
+  .data-table td {
+    @apply border-b border-line px-3 py-2.5 align-middle;
+  }
+
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* Long-form evidence text */
+  .evidence-text {
+    @apply whitespace-pre-wrap break-words text-[13px] leading-relaxed text-ink;
+  }
+
+  /* Keyboard hint */
+  .kbd {
+    @apply inline-flex h-[19px] min-w-[19px] items-center justify-center rounded border border-line-strong bg-surface px-1 font-sans text-[10.5px] font-semibold text-muted;
+    box-shadow: 0 1px 0 rgb(var(--line-strong));
+  }
+
+  /* Subtle ruled background for original document preview */
+  .doc-stage {
+    background-color: rgb(var(--raised));
+    background-image: radial-gradient(rgb(var(--line-strong) / 0.55) 0.6px, transparent 0.6px);
+    background-size: 10px 10px;
+  }
+
+  .link {
+    @apply font-medium text-link underline decoration-link/35 underline-offset-[3px] transition-colors hover:decoration-link;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink;
+  }
+
+  .field-hint {
+    @apply mt-1.5 text-[12px] leading-snug text-muted;
+  }
+
+  .field-error {
+    @apply mt-1.5 flex items-start gap-1.5 text-[12px] font-medium leading-snug text-danger;
+  }
+
+  /* Focus ring for composite controls */
+  .ring-focus {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .animation-delay-1 {
+    animation-delay: 60ms;
+  }
+
+  .animation-delay-2 {
+    animation-delay: 120ms;
+  }
+
+  .animation-delay-3 {
+    animation-delay: 180ms;
+  }
+
+  .animation-delay-4 {
+    animation-delay: 240ms;
+  }
+
+  .animation-delay-5 {
+    animation-delay: 300ms;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* -------------------------------------------------------------- animations */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --------------------------------------------------------- React Flow theme */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke-default: rgb(var(--line-strong));
+  --xy-edge-stroke-selected-default: rgb(var(--link));
+  --xy-controls-button-background-color-default: rgb(var(--surface));
+  --xy-controls-button-background-color-hover-default: rgb(var(--raised));
+  --xy-controls-button-color-default: rgb(var(--ink));
+  --xy-controls-button-border-color-default: rgb(var(--line));
+  --xy-attribution-background-color-default: transparent;
+}
+
+.react-flow__attribution {
+  font-size: 9px;
+  opacity: 0.45;
+}
+
+.react-flow__attribution a {
+  color: rgb(var(--muted));
+}
+
+.react-flow__controls {
+  border: 1px solid rgb(var(--line));
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.react-flow__controls-button {
+  border-bottom: 1px solid rgb(var(--line));
+  width: 28px;
+  height: 28px;
+}
+
+.react-flow__controls-button svg {
+  fill: rgb(var(--muted));
+}
+
+.react-flow__node {
+  cursor: pointer;
+}
+
+.react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.react-flow__edge-path {
+  transition: stroke 140ms ease, stroke-width 140ms ease;
+}
+
+/* Selection is drawn by the custom edge itself so clean transfers keep their neutral colour. */
+.react-flow__edge:focus-visible .react-flow__edge-path {
+  filter: drop-shadow(0 0 2px rgb(var(--link) / 0.7));
+}
+
+/* Amount tags sit above the curves they describe so lines never strike through the text. */
+.react-flow__edgelabel-renderer {
+  z-index: 30;
+}
+
+.react-flow__edge-text {
+  fill: rgb(var(--muted));
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.react-flow__edge-textbg {
+  fill: rgb(var(--raised));
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+/* Radix dialog / popover surfaces */
+[data-radix-popper-content-wrapper] {
+  z-index: 70 !important;
+}
+
+/* Print: only the original document stage */
+@media print {
+  body {
+    background: white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .skeleton::after {
+    display: none;
+  }
+}
