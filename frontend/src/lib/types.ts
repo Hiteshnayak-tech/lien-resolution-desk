@@ -224,7 +224,7 @@ export interface RecBrief {
   recommended_at: string;
 }
 
-export type QueueState = "resolved" | "escalated" | "awaiting_approval" | "awaiting_holder" | "review_proof";
+export type QueueState = "resolved" | "escalated" | "awaiting_approval" | "awaiting_holder" | "review_proof" | "decided";
 
 export interface CaseListItem {
   id: string;
@@ -257,6 +257,7 @@ export interface CaseCounts {
   needs_review: number;
   awaiting_approval: number;
   overdue: number;
+  decided: number;
   closed: number;
 }
 

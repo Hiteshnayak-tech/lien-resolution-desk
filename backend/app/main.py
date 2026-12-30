@@ -384,6 +384,7 @@ def create_app(
             "all": len(items),
             "needs_review": sum(1 for i in items if i["queue_state"] == "review_proof"),
             "awaiting_approval": sum(1 for i in items if i["queue_state"] == "awaiting_approval"),
+            "decided": sum(1 for i in items if i["queue_state"] == "decided"),
             "overdue": sum(1 for i in items if "overdue" in i["flags"] and i["queue_state"] != "resolved"),
             "closed": sum(1 for i in items if i["queue_state"] == "resolved"),
         }

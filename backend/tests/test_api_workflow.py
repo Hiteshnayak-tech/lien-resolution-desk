@@ -165,6 +165,11 @@ def test_analyst_recommends_approver_decides_and_holder_can_read_reason(client, 
     assert out["outcome"] == "partial_release" and out["amount_paise"] == 5_000_000 and out["source"] == "bank_decision"
     assert out["reason"].startswith("The invoice and signed delivery note")
     assert out["reason_hi"].startswith("चालान")
+    # Part of the money is still held, but the case is decided, not back in proof review.
+    assert after["queue_state"] == "decided"
+    aditi_items = client.get("/api/console/cases", headers=aditi).json()
+    assert next(i for i in aditi_items["items"] if i["id"] == "case_0142")["queue_state"] == "decided"
+    assert aditi_items["counts"]["decided"] == 1
     # A second approval attempt is rejected.
     assert client.post(f"/api/console/recommendations/{rec2}/approve", headers=vikram, json={}).status_code == 409
 
@@ -189,6 +194,7 @@ def test_analyst_recommends_approver_decides_and_holder_can_read_reason(client, 
     fd = final.json()
     assert fd["hold"]["amount_held_paise"] == 0 and fd["hold"]["amount_released_paise"] == 18_500_000
     assert fd["hold"]["status"] == "released" and fd["case"]["status"] == "resolved"
+    assert fd["queue_state"] == "resolved"
     assert fd["latest_outcome"]["outcome"] == "release" and fd["latest_outcome"]["amount_paise"] == 13_500_000
     holder_final = client.get("/api/holder/case", headers=rohan).json()
     assert holder_final["hold"]["amount_held_paise"] == 0

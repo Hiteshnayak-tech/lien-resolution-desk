@@ -486,11 +486,12 @@ export default function CasePage() {
                         Approver
                       </p>
                       <h2 id="approver-idle-heading" className="mt-0.5 text-[16px] font-semibold tracking-[-0.01em] text-ink">
-                        Nothing is waiting for your decision
+                        {detail.latest_outcome ? "The latest decision on this case is recorded" : "Nothing is waiting for your decision"}
                       </h2>
                       <p className="mt-1 max-w-[68ch] text-[13px] leading-relaxed text-muted">
-                        An analyst has not sent a recommendation on this case yet. You can read the proof and the money trail now. When a
-                        recommendation arrives, it will appear here with the evidence the analyst relied on.
+                        {detail.latest_outcome
+                          ? `The outcome above is final and the account holder can read it. No recommendation is waiting for you. If the bank later needs to change what is still held, a new recommendation from an analyst will appear here with the evidence they relied on.`
+                          : "An analyst has not sent a recommendation on this case yet. You can read the proof and the money trail now. When a recommendation arrives, it will appear here with the evidence the analyst relied on."}
                       </p>
                     </section>
                   ) : null

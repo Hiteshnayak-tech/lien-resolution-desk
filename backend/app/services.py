@@ -424,13 +424,30 @@ def build_holder_view(conn: sqlite3.Connection, user: dict[str, Any]) -> dict[st
 # Staff list + detail
 # --------------------------------------------------------------------------- #
 
-def _queue_state(case: dict[str, Any], hold: dict[str, Any] | None, docs_count: int, pending: dict[str, Any] | None) -> str:
+def _has_bank_decision(conn: sqlite3.Connection, case_id: str) -> bool:
+    row = conn.execute(
+        "SELECT 1 FROM outcomes WHERE case_id = ? AND source = 'bank_decision' LIMIT 1", (case_id,)
+    ).fetchone()
+    return row is not None
+
+
+def _queue_state(
+    case: dict[str, Any],
+    hold: dict[str, Any] | None,
+    docs_count: int,
+    pending: dict[str, Any] | None,
+    has_decision: bool = False,
+) -> str:
     if not hold or hold["status"] == "released" or int(hold["amount_held_paise"]) == 0:
         return "resolved"
     if case["status"] == "escalated":
         return "escalated"
     if pending:
         return "awaiting_approval"
+    if has_decision:
+        # A final bank decision is on record, but part of the money is still held
+        # (partial release or continued hold). It is no longer awaiting proof review.
+        return "decided"
     if docs_count == 0:
         return "awaiting_holder"
     return "review_proof"
@@ -451,7 +468,7 @@ def staff_case_list(conn: sqlite3.Connection, user: dict[str, Any]) -> list[dict
         pending = pending_recommendation(conn, case["id"])
         deadlines, active, _ = case_deadlines(conn, case)
         nxt = next_deadline(deadlines)
-        state = _queue_state(case, hold, len(docs), pending)
+        state = _queue_state(case, hold, len(docs), pending, _has_bank_decision(conn, case["id"]))
         flags: list[str] = []
         if has_overdue(deadlines):
             flags.append("overdue")
@@ -469,7 +486,8 @@ def staff_case_list(conn: sqlite3.Connection, user: dict[str, Any]) -> list[dict
             "awaiting_approval": 2,
             "review_proof": 3,
             "awaiting_holder": 4,
-            "resolved": 5,
+            "decided": 5,
+            "resolved": 6,
         }.get(state, 4)
         if "overdue" in flags and state not in ("resolved",):
             priority = 0
@@ -548,7 +566,7 @@ def build_staff_detail(conn: sqlite3.Connection, user: dict[str, Any], case_id: 
     can_decide = user["role"] == "approver" and pending is not None
     can_direct = user["role"] == "police" and bool(hold) and active
     last_outcome = outcomes[0] if outcomes else None
-    state = _queue_state(case, hold, len(docs), pending)
+    state = _queue_state(case, hold, len(docs), pending, any(o["source"] == "bank_decision" for o in outcomes))
     return {
         "as_of": iso(now_utc()),
         "case": {

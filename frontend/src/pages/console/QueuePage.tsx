@@ -19,12 +19,13 @@ import { useAuth } from "@/lib/auth";
 import type { CaseCounts, CaseListItem, CaseListResponse, Deadline } from "@/lib/types";
 import { cn, daysLabel, formatDate, formatINR, relativeTime } from "@/lib/utils";
 
-type FilterKey = "all" | "needs_review" | "awaiting_approval" | "overdue" | "closed";
+type FilterKey = "all" | "needs_review" | "awaiting_approval" | "decided" | "overdue" | "closed";
 
 const FILTERS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "All cases" },
   { key: "needs_review", label: "Proof to review" },
   { key: "awaiting_approval", label: "Awaiting approval" },
+  { key: "decided", label: "Decided · money held" },
   { key: "overdue", label: "Overdue" },
   { key: "closed", label: "Closed" },
 ];
@@ -50,6 +51,8 @@ function matchesFilter(item: CaseListItem, filter: FilterKey): boolean {
       return item.queue_state === "review_proof";
     case "awaiting_approval":
       return item.queue_state === "awaiting_approval";
+    case "decided":
+      return item.queue_state === "decided";
     case "overdue":
       return item.flags.includes("overdue") && item.queue_state !== "resolved";
     case "closed":
@@ -140,7 +143,7 @@ export default function QueuePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const counts: CaseCounts = data?.counts ?? { all: 0, needs_review: 0, awaiting_approval: 0, overdue: 0, closed: 0 };
+  const counts: CaseCounts = data?.counts ?? { all: 0, needs_review: 0, awaiting_approval: 0, decided: 0, overdue: 0, closed: 0 };
 
   const items = useMemo(() => {
     const list = data?.items ?? [];

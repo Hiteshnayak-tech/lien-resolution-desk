@@ -6,6 +6,7 @@ import {
   Clock,
   Copy,
   FileSearch,
+  Gavel,
   Shield,
   ShieldAlert,
   Stamp,
@@ -22,6 +23,7 @@ export const QUEUE_META: Record<QueueState, { label: string; short: string; tone
   review_proof: { label: "Proof to review", short: "Review", tone: "info", Icon: FileSearch },
   awaiting_approval: { label: "Awaiting approval", short: "Approval", tone: "warn", Icon: Stamp },
   awaiting_holder: { label: "Waiting on holder", short: "Holder", tone: "neutral", Icon: Clock },
+  decided: { label: "Decided · money still held", short: "Decided", tone: "neutral", Icon: Gavel },
   escalated: { label: "Escalated to police", short: "Escalated", tone: "warn", Icon: ShieldAlert },
   resolved: { label: "Resolved", short: "Resolved", tone: "ok", Icon: CheckCircle2 },
 };
