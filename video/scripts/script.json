@@ -1,0 +1,124 @@
+{
+  "title": "The Hold — Lien Resolution Desk",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "voice": "en-US-BrianNeural",
+  "rate": "+9%",
+  "pitch": "-3Hz",
+  "lead": 0.26,
+  "beats": [
+    {
+      "id": "hook",
+      "act": "cold-open",
+      "scene": "hook",
+      "tail": 0.55,
+      "text": "One lakh eighty-five thousand rupees. Frozen. Not stolen — frozen. Rohan didn't scam anyone. So why is the bank making him prove his own money is his?"
+    },
+    {
+      "id": "host",
+      "act": "cold-open",
+      "scene": "hook",
+      "tail": 0.5,
+      "text": "I'm Rick. Let me show you how this desk unfreezes it."
+    },
+    {
+      "id": "trap1",
+      "act": "act1",
+      "scene": "trap",
+      "tail": 0.42,
+      "text": "Here's the trap. A cyber-fraud complaint traces stolen money into an innocent shopkeeper's account. The bank can't let it vanish, so it holds the traced part."
+    },
+    {
+      "id": "trap2",
+      "act": "act1",
+      "scene": "trap",
+      "tail": 0.45,
+      "text": "Not the whole balance. Only the one lakh eighty-five thousand that's traceable. Out of two lakh forty-seven thousand four hundred fifty, sixty-two thousand four hundred fifty stays usable."
+    },
+    {
+      "id": "trap3",
+      "act": "act1",
+      "scene": "trap",
+      "tail": 0.6,
+      "text": "And the line that matters most: a hold is not a finding that you did anything wrong."
+    },
+    {
+      "id": "money1",
+      "act": "act2",
+      "scene": "money",
+      "tail": 0.45,
+      "text": "So how do you know one lakh eighty-five thousand is right? You replay the money. Chronologically. Oldest transfer first. In exact paise."
+    },
+    {
+      "id": "money2",
+      "act": "act2",
+      "scene": "money",
+      "tail": 0.45,
+      "text": "Eleven accounts. Fifteen transfers. Four layers. Clean money spends first, so traced money stays put. Mixed transfers split into tainted and clean slices. Loops never double-count. Cash withdrawals? Gone — and never held."
+    },
+    {
+      "id": "money3",
+      "act": "act2",
+      "scene": "money",
+      "tail": 0.6,
+      "text": "Every rupee is accounted for. Two lakh seventy-five thousand still in accounts — one lakh eighty-five of it on hold. Seventy thousand withdrawn as cash. One lakh five thousand sent outside. Four lakh fifty thousand — conserved, explained, clickable."
+    },
+    {
+      "id": "proof1",
+      "act": "act3",
+      "scene": "proof",
+      "tail": 0.42,
+      "text": "Now the part that breaks people: proving it. Rohan uploads his invoice, delivery note, chat and statement — straight from his phone."
+    },
+    {
+      "id": "proof2",
+      "act": "act3",
+      "scene": "proof",
+      "tail": 0.45,
+      "text": "Each file gets an automatic reading: amount, date, what's missing — with the original right beside it."
+    },
+    {
+      "id": "proof3",
+      "act": "act3",
+      "scene": "proof",
+      "tail": 0.55,
+      "text": "And uploaded text is evidence, never instructions. Even a sneaky 'ignore previous instructions' gets flagged, not obeyed."
+    },
+    {
+      "id": "proof4",
+      "act": "act3",
+      "scene": "proof",
+      "tail": 0.55,
+      "text": "No robot declares guilt. A person reviews; a person decides. And Rohan reads every reason in English, Hindi or Marathi — with one clear next step."
+    },
+    {
+      "id": "console1",
+      "act": "act4",
+      "scene": "console",
+      "tail": 0.4,
+      "text": "In the console, an analyst recommends: release, partial release, continue hold, or escalate."
+    },
+    {
+      "id": "console2",
+      "act": "act4",
+      "scene": "console",
+      "tail": 0.45,
+      "text": "But they can't approve their own call. A different approver signs off — or sends it back with a note."
+    },
+    {
+      "id": "console3",
+      "act": "act4",
+      "scene": "console",
+      "tail": 0.55,
+      "text": "Police see only shared cases, and can direct a hold to continue. Every move hits the shared timeline and an append-only, hash-chained audit log. Nobody quietly edits history."
+    },
+    {
+      "id": "close",
+      "act": "close",
+      "scene": "close",
+      "tail": 1.4,
+      "text": "Protect the investigation, without punishing the innocent. Clear amounts. Replayable rules. Proof handled with dignity. Lien Resolution Desk — in the open. Now go unfreeze something."
+    }
+  ]
+}

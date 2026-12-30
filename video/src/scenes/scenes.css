@@ -1,0 +1,515 @@
+/* Scene-specific styles */
+
+/* ---------- shared bits */
+.avatar {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-weight: 800;
+  font-size: 38px;
+  border: 4px solid var(--ink);
+  flex: none;
+  letter-spacing: -0.02em;
+}
+.k-lab {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  opacity: 0.62;
+}
+.k-val {
+  font-size: 17px;
+  font-weight: 600;
+  margin-top: 3px;
+  line-height: 1.2;
+}
+.strike {
+  position: relative;
+  display: inline-block;
+  color: var(--muted);
+}
+.strike-line {
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  top: 55%;
+  height: 6px;
+  background: var(--red);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  border-radius: 3px;
+}
+.chip-pop {
+  will-change: transform, opacity;
+}
+
+/* ---------- ACT I · TRAP (13.8 → 39.2) */
+.tr-doc {
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.tr-account {
+  will-change: transform, opacity;
+}
+.tr-arrow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.tr-coin {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-weight: 800;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 5px rgba(21, 25, 29, 0.85), 0 10px 18px -8px rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+  will-change: transform, opacity;
+}
+.tr-bar-track {
+  position: absolute;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e4ddcd;
+  border: 2px solid rgba(21, 25, 29, 0.86);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+.tr-bar-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+.tr-hand {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 20;
+}
+.tr-hand svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+/* ---------- ACT II · MONEY (39.2 → 77.7) */
+.mn-root {
+  color: var(--cream);
+}
+.mn-panel {
+  position: absolute;
+  background: rgba(19, 28, 38, 0.86);
+  border: 1.5px solid rgba(247, 242, 231, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+.mn-lab {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 231, 0.62);
+}
+.mn-edge {
+  fill: none;
+  stroke-linecap: round;
+}
+.mn-node {
+  position: absolute;
+  border-radius: 9px;
+  background: #172331;
+  border: 1.6px solid rgba(247, 242, 231, 0.34);
+  padding: 9px 12px;
+  will-change: transform, opacity;
+}
+.mn-node .nm {
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.15;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mn-node .sub {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 231, 0.55);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mn-node.hold {
+  background: #1b2d45;
+  border: 2.5px solid var(--yellow);
+  box-shadow: 0 0 0 5px rgba(255, 225, 77, 0.16), 0 18px 30px -16px rgba(0, 0, 0, 0.7);
+}
+.mn-node.hold .nm {
+  color: #fff7dd;
+}
+.mn-node.cash {
+  border-style: dashed;
+}
+.mn-amount {
+  position: absolute;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.42;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(13, 19, 26, 0.96);
+  border: 1.2px solid rgba(247, 242, 231, 0.28);
+  white-space: nowrap;
+  text-align: center;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+.mn-amount.hot {
+  border-color: rgba(255, 225, 77, 0.75);
+  color: #fff3c4;
+}
+.mn-amount.clean {
+  color: rgba(247, 242, 231, 0.62);
+  border-color: rgba(247, 242, 231, 0.16);
+}
+.mn-amount.blue {
+  border-color: rgba(140, 190, 245, 0.75);
+  color: #d6e9ff;
+}
+.mn-legend {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: rgba(247, 242, 231, 0.75);
+}
+.mn-legend i {
+  display: inline-block;
+  width: 30px;
+  height: 0;
+  border-top: 3px solid var(--yellow);
+  vertical-align: middle;
+  margin-right: 8px;
+  border-radius: 2px;
+}
+.mn-legend i.mix {
+  border-top-style: dashed;
+  border-top-color: #8fbdf0;
+}
+.mn-legend i.clean {
+  border-top: 2px dotted rgba(247, 242, 231, 0.5);
+}
+.mn-packet {
+  display: flex;
+  height: 54px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(247, 242, 231, 0.55);
+  background: #16222f;
+  position: relative;
+}
+.mn-packet .seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--ink);
+}
+.mn-packet .seg.tainted {
+  background: var(--yellow);
+}
+.mn-packet .seg.clean {
+  background: #cfd8e2;
+}
+.mn-big {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+}
+.mn-shot {
+  position: absolute;
+  will-change: transform, opacity;
+  transform-origin: 50% 50%;
+}
+.mn-cursor {
+  position: absolute;
+  z-index: 40;
+  width: 42px;
+  height: 46px;
+  will-change: transform;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45));
+}
+.mn-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 4px solid var(--yellow);
+  pointer-events: none;
+  z-index: 41;
+}
+
+/* ---------- ACT III · PROOF (77.7 → 109.0) */
+.pf-tile {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 1.6px solid rgba(21, 25, 29, 0.9);
+  border-radius: 10px;
+  box-shadow: 0 16px 30px -18px rgba(10, 14, 20, 0.5);
+  will-change: transform, opacity;
+}
+.pf-tile .ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--blue-soft);
+  color: var(--blue);
+  flex: none;
+}
+.pf-tile .t1 {
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.15;
+}
+.pf-tile .t2 {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  margin-top: 2px;
+}
+.pf-tick {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  will-change: transform, opacity;
+}
+.pf-check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1.5px solid rgba(21, 25, 29, 0.85);
+  border-radius: 9px;
+  font-size: 21px;
+  font-weight: 600;
+  box-shadow: 0 14px 26px -16px rgba(10, 14, 20, 0.45);
+  will-change: transform, opacity;
+}
+.pf-check-row .ok {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.pf-doc {
+  background: #fdfbf5;
+  border: 1.6px solid rgba(21, 25, 29, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 22px 40px -22px rgba(10, 14, 20, 0.5);
+  overflow: hidden;
+}
+.pf-doc .hd {
+  height: 40px;
+  background: #ece5d6;
+  border-bottom: 1.4px solid rgba(21, 25, 29, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pf-caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--red);
+  vertical-align: -0.14em;
+  margin-left: 3px;
+}
+.pf-lang-card {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+/* ---------- ACT IV · CONSOLE (109.0 → 131.0) */
+.cs-lane {
+  position: absolute;
+  border-radius: 14px;
+  background: rgba(251, 248, 241, 0.72);
+  border: 1.6px dashed rgba(21, 25, 29, 0.45);
+  will-change: transform, opacity;
+}
+.cs-person {
+  position: absolute;
+  background: var(--card);
+  border: 1.6px solid rgba(21, 25, 29, 0.9);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 22px 44px -24px rgba(10, 14, 20, 0.5);
+  will-change: transform, opacity;
+}
+.cs-avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-weight: 800;
+  font-size: 26px;
+  border: 3.5px solid var(--ink);
+  flex: none;
+}
+.cs-outcome {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1.8px solid var(--ink);
+  background: var(--card);
+  box-shadow: 7px 8px 0 var(--ink);
+  font-weight: 700;
+  font-size: 23px;
+  will-change: transform, opacity;
+}
+.cs-outcome .dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  flex: none;
+}
+.cs-chain-block {
+  position: absolute;
+  box-sizing: border-box;
+  width: 250px;
+  height: 112px;
+  padding: 13px 15px 12px;
+  border-radius: 10px;
+  background: #17212c;
+  color: var(--cream);
+  border: 1.5px solid rgba(247, 242, 231, 0.32);
+  font-family: "IBM Plex Mono", monospace;
+  box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.55);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.cs-chain-block .hh {
+  font-size: 12px;
+  color: var(--yellow);
+  letter-spacing: 0.04em;
+  word-break: break-all;
+  line-height: 1.45;
+}
+.cs-chain-link {
+  position: absolute;
+  height: 4px;
+  background: var(--yellow);
+  transform-origin: 0 50%;
+  border-radius: 2px;
+  will-change: transform;
+}
+.cs-shot {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+/* ---------- CLOSE (131.0 → 143.0) */
+.cl-promise {
+  position: absolute;
+  width: 372px;
+  padding: 26px 26px 24px;
+  background: var(--card);
+  border: 1.6px solid rgba(21, 25, 29, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 24px 46px -26px rgba(10, 14, 20, 0.5);
+  will-change: transform, opacity;
+}
+.cl-promise .no {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+  font-weight: 600;
+}
+.cl-promise .ttl {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-weight: 820;
+  font-size: 40px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-top: 10px;
+}
+.cl-promise .dsc {
+  font-size: 18px;
+  line-height: 1.38;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.cl-meta {
+  position: absolute;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  will-change: transform, opacity;
+}

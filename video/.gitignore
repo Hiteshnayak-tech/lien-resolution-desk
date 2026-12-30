@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# working / QA captures and intermediate render files
+qa/
+out/.render/
+out/qa-final/
+out/*.log
+
+# Audio is reproducible from scripts/tts.py + scripts/mix.py; keep only the timings.
+audio/*.wav
+audio/*.mp3
