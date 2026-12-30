@@ -8,47 +8,11 @@ A full-stack demo for helping an innocent account holder (for example a shopkeep
 
 ---
 
-## Watch the explainer (2:23)
+## Watch the explainer
 
-[![Lien Resolution Desk explainer — Rick, the cartoon host, points at the title card](video/poster.jpg)](video/out/lrd-explainer.mp4)
+[![Lien Resolution Desk explainer — Rick, the cartoon host, points at the title card](video/poster.jpg)](https://youtu.be/vlXI7TSYG0M)
 
-A **2:23 prototype explainer** in a Vox-style editorial collage, hosted by **Rick** — a hand-built SVG cartoon who points at the evidence, lip-syncs to the narration and exits through a portal at the end. The video is rendered deterministically from a web stage: kinetic typography, paper grain, highlight swipes, stamps, a dark data slate and real product screenshots annotated in place.
 
-| Time | Act | What it covers |
-| --- | --- | --- |
-| 0:00 | Cold open + host | ₹1,85,000 frozen; a hold is not a finding of guilt; title card |
-| 0:14 | I · The trap | Balance ₹2,47,450 = ₹1,85,000 on hold + ₹62,450 usable; only the traced amount is held — never the whole balance |
-| 0:39 | II · Follow the money | FIFO replay across 11 accounts, 15 transfers and 4 layers; three rules (mixed money splits, loops counted once, cash is never held); every rupee accounted for |
-| 1:18 | III · Proof, not guilt | Uploaded documents are read as data; the original sits beside the automated reading; a prompt injection is flagged, never obeyed; Rohan reads the reason in English, हिंदी and मराठी; a person decides |
-| 1:49 | IV · Inside the console | An analyst recommends; a different approver signs off or returns with a note; police see only shared cases and the 365-day cap; append-only hash-chained audit — nobody edits history |
-| 2:11 | Close | Three promises (clear amounts, replayable rules, proof with dignity), end card, portal exit |
-
-| File | What it is |
-| --- | --- |
-| `video/out/lrd-explainer.mp4` | Final video: 1920×1080, 30 fps, H.264 + AAC, 2:23, −14 LUFS |
-| `video/poster.jpg` | Poster / thumbnail frame |
-| `video/src/` | The deterministic stage: scenes, Rick's SVG rig and choreography, timeline helpers |
-| `video/scripts/script.json` | Narration script, beat by beat |
-| `video/scripts/tts.py`, `mix.py`, `textures.py` | edge-tts narration with word timings, procedural underscore/SFX and loudness master, paper/grain textures |
-| `video/scripts/render.mjs` | Headless Chrome capture over CDP at 30 fps, piped to ffmpeg and muxed with the mix |
-
-Every visual is a pure function of time `t` (`window.DirectorTimeline.setTime(t)`), so any frame can be reproduced exactly. To rebuild:
-
-```powershell
-cd video
-npm install
-# optional: regenerate narration, word timings and the soundtrack
-python scripts/tts.py
-python scripts/mix.py
-# serve the stage (in a second terminal)
-npm run dev
-# capture 4,290 frames and mux the final MP4
-node scripts/render.mjs --workers 5 --out out/lrd-explainer.mp4
-```
-
-`render.mjs` needs `ffmpeg` on PATH and Chrome installed (or the `FFMPEG` / `CHROME` environment variables).
-
----
 
 ## What it does
 
